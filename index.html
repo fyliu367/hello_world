@@ -3,28 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <meta name="format-detection" content="telephone=no" />
     <link rel="stylesheet" href="styles.css" />
-    <title>Hello World.</title>
+    <title>Playable Ad</title>
   </head>
   <body>
-    <div class="wrapper">
-      <section
-        class="welcome-banner"
-        data-aos="fade-up"
-        data-aos-duration="700"
-      >
-        <h1>hello world.</h1>
-        <p>The quick brown fox jumps over the lazy dog,</p>
-        <p>while the five boxing wizards jump quickly.</p>
-      </section>
+    <div id="ad-root" class="ad-root">
+      <canvas id="game-canvas" class="game-canvas"></canvas>
+
+      <div id="hud" class="hud" aria-hidden="true">
+        <div class="hud-item"><span>Score</span><strong id="score">0</strong></div>
+        <div class="hud-item"><span>Time</span><strong id="timer">00</strong></div>
+      </div>
+
+      <div id="preloader" class="overlay preloader" role="dialog" aria-live="polite">
+        <div class="card">
+          <div class="logo">Balloon Pop</div>
+          <div class="progress">
+            <div class="bar" id="progress-bar" style="width: 0%"></div>
+          </div>
+          <div class="hint">Loading…</div>
+        </div>
+      </div>
+
+      <div id="start-screen" class="overlay start-screen" role="dialog" aria-hidden="true">
+        <div class="card">
+          <div class="title">Pop 10 balloons in 20 seconds</div>
+          <button id="btn-start" class="btn primary">Tap to Play</button>
+        </div>
+      </div>
+
+      <div id="end-card" class="overlay end-card" role="dialog" aria-hidden="true">
+        <div class="card">
+          <div id="end-message" class="title">Great job!</div>
+          <div class="stats">Final score: <strong id="final-score">0</strong></div>
+          <div class="actions">
+            <button id="cta-install" class="btn primary">Install</button>
+            <button id="btn-replay" class="btn secondary">Replay</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="rotate" class="overlay rotate" role="dialog" aria-hidden="true">
+        <div class="card">
+          <div class="title">Please rotate to portrait</div>
+          <div class="hint">The experience is optimized for portrait</div>
+        </div>
+      </div>
     </div>
 
-    <script src="main.js"></script>
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-      AOS.init();
-    </script>
+    <script type="module" src="main.js"></script>
   </body>
 </html>
